@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ClínicaPsi | Gestão Interna</title>
+    <style>.is-hidden{display:none!important}</style>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <section id="loginScreen" class="login-screen">
+      <div class="login-card">
+        <aside class="login-showcase">
+          <div class="brand-lockup">
+            <span class="brand-mark">CP</span>
+            <div>
+              <strong>ClínicaPsi</strong>
+              <span>Gestão interna de pacientes</span>
+            </div>
+          </div>
+          <div class="login-copy">
+            <p class="eyebrow">Área restrita</p>
+            <h1>Controle clínico, agenda e financeiro em um só lugar.</h1>
+            <p>Uma base interna para organizar pacientes, prontuários, contratos, pagamentos e relatórios da clínica.</p>
+          </div>
+          <div class="login-stats">
+            <div><strong>8</strong><span>Módulos</span></div>
+            <div><strong>A4</strong><span>Impressão</span></div>
+            <div><strong>CEP</strong><span>Automático</span></div>
+          </div>
+        </aside>
+
+        <div class="login-panel">
+          <div class="login-panel-header">
+            <p class="eyebrow">Entrar no sistema</p>
+            <h2>Acesso interno</h2>
+          </div>
+          <form id="loginForm" class="login-form">
+            <label>
+              Usuário
+              <select name="usuario" id="loginUserSelect" autocomplete="username" required>
+                <option value="">Carregando usuários...</option>
+              </select>
+            </label>
+            <label>
+              Senha
+              <input name="senha" type="password" autocomplete="current-password" required>
+            </label>
+            <button class="primary-button" type="submit">Entrar</button>
+            <p class="muted small">
+              Selecione seu usuário e informe apenas a senha de acesso.
+            </p>
+            <p id="loginError" class="form-error" role="alert"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="appShell" class="app-shell is-hidden">
+      <aside class="sidebar">
+        <div class="brand-lockup sidebar-brand">
+          <span class="brand-mark">CP</span>
+          <div>
+            <strong>ClínicaPsi</strong>
+            <span>Sistema interno</span>
+          </div>
+        </div>
+        <nav class="main-nav" aria-label="Menu principal">
+          <button data-view="dashboard" data-icon="D" class="nav-item is-active">Dashboard</button>
+          <button data-view="pacientes" data-icon="P" class="nav-item">Pacientes</button>
+          <button data-view="agenda" data-icon="A" class="nav-item">Agenda</button>
+          <button data-view="prontuarios" data-icon="R" class="nav-item">Prontuários</button>
+          <button data-view="financeiro" data-icon="F" class="nav-item">Financeiro</button>
+          <button data-view="profissionais" data-icon="C" class="nav-item">Profissionais</button>
+          <button data-view="contratos" data-icon="T" class="nav-item">Contratos</button>
+          <button data-view="comprovantes" data-icon="M" class="nav-item">Comprovantes</button>
+          <button data-view="relatorios" data-icon="L" class="nav-item">Relatórios</button>
+          <button data-view="usuarios" data-icon="U" class="nav-item admin-only">Usuários</button>
+          <button data-view="configuracoes" data-icon="S" class="nav-item">Configurações</button>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow" id="contextLabel">Sistema interno</p>
+            <h1 id="pageTitle">Dashboard</h1>
+          </div>
+          <div class="topbar-actions">
+            <button id="quickNewPatient" class="secondary-button" type="button">Novo paciente</button>
+            <button id="changePasswordButton" class="secondary-button" type="button">Minha senha</button>
+            <span id="userBadge" class="user-badge"></span>
+            <button id="logoutButton" class="ghost-button" type="button">Sair</button>
+          </div>
+        </header>
+        <section id="viewRoot" class="view-root" aria-live="polite"></section>
+      </main>
+    </section>
+
+    <div id="toastHost" class="toast-host" aria-live="polite"></div>
+    <div id="printRoot" class="print-root"></div>
+
+    <template id="modalTemplate">
+      <div class="modal-backdrop">
+        <section class="modal-card" role="dialog" aria-modal="true">
+          <header class="modal-header">
+            <div>
+              <p class="eyebrow modal-eyebrow"></p>
+              <h2 class="modal-title"></h2>
+            </div>
+            <button class="icon-button modal-close" type="button" aria-label="Fechar">×</button>
+          </header>
+          <div class="modal-body"></div>
+        </section>
+      </div>
+    </template>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
